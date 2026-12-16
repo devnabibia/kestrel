@@ -1,0 +1,7 @@
+engine/target
+core/sentinel-core
+web/node_modules
+web/dist
+core/data
+auth.json
+core/auth.json
