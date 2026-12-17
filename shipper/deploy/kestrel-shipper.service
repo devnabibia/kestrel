@@ -1,0 +1,27 @@
+[Unit]
+Description=Kestrel log shipper
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Create the token with: kestrel-core token auth.json ingest $(hostname)
+# and save it (alone on one line) to /etc/kestrel/shipper.token, mode 600, owned by the service user.
+ExecStart=/usr/local/bin/kestrel-shipper \
+  -url https://kestrel.example.com \
+  -token-file /etc/kestrel/shipper.token \
+  -state /var/lib/kestrel-shipper/state.json \
+  -file /var/log/nginx/access.log:nginx \
+  -file /var/log/auth.log:sshd
+Restart=always
+RestartSec=5
+StateDirectory=kestrel-shipper
+# Reading /var/log/auth.log needs the "adm" group on Debian/Ubuntu; no root required.
+User=kestrel-shipper
+SupplementaryGroups=adm
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

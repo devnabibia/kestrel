@@ -1,0 +1,9 @@
+engine/target
+core/kestrel-core
+web/node_modules
+web/dist
+core/data
+auth.json
+core/auth.json
+shipper/kestrel-shipper
+kestrel-shipper.state.json
