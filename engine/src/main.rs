@@ -8,7 +8,6 @@
 
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use std::io::Read;
 use std::sync::Mutex;
 use tiny_http::{Header, Method, Response, Server};
 
@@ -197,7 +196,7 @@ impl Engine {
         b.n += 1;
     }
 
-    pub fn analyze(&self, inp: &Input) -> Output {
+    fn analyze(&self, inp: &Input) -> Output {
         let mut f = Vec::new();
         self.scan_signatures(inp, &mut f);
         self.check_dns(inp, &mut f);
@@ -212,6 +211,12 @@ impl Engine {
             tags: f.iter().map(|x| x.tag.to_string()).collect(),
             reasons: f.into_iter().map(|x| x.reason).collect(),
         }
+    }
+}
+
+impl Default for Engine {
+    fn default() -> Self {
+        Self::new()
     }
 }
 
