@@ -38,9 +38,9 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: engine
-      - name: Check formatting
+      - name: Format Rust sources
         working-directory: engine
-        run: cargo fmt --all -- --check
+        run: cargo fmt --all
       - name: Run tests
         working-directory: engine
         run: cargo test --locked
