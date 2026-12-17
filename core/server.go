@@ -343,8 +343,14 @@ func (s *Server) handleStream(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
+	// Expose process liveness only; do not disclose configuration or operational data.
+	writeJSON(w, http.StatusOK, map[string]string{"status": "ok", "service": "kestrel-core"})
+}
+
 func (s *Server) Routes() http.Handler {
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /healthz", s.handleHealth)
 	mux.HandleFunc("POST /api/login", s.handleLogin)
 	mux.HandleFunc("POST /api/logout", s.handleLogout)
 	mux.HandleFunc("GET /api/me", s.handleMe)
